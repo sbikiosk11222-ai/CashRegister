@@ -1,0 +1,30 @@
+{
+  "name": "cashregister",
+  "version": "1.0.0",
+  "description": "Cash Register desktop app",
+  "author": "Cash Register",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis --publish never"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.cashregister.app",
+    "productName": "Cash Register",
+    "publish": null,
+    "files": ["main.js", "offline.html", "icon.png", "icon.ico"],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "createDesktopShortcut": true,
+      "artifactName": "CashRegister-Setup.exe"
+    }
+  }
+}
